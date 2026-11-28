@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>openKylin 桌面小插件生态共建套件 v1.1.0</title>
+  <meta name="description" content="14 款独立 Peony 桌面小插件、Widget Bus 跨插件生态联动、Widget Studio 可视化共建工坊与 Qt5 C++ 原生双架构硬件采集。" />
+  <style>
+    :root {
+      --bg: #f4f7fc;
+      --bg-elev: rgba(255, 255, 255, 0.78);
+      --surface: #ffffff;
+      --surface-2: #edf2f9;
+      --ink: #111b27;
+      --muted: #526173;
+      --stroke: rgba(23, 39, 64, 0.10);
+      --stroke-strong: rgba(23, 39, 64, 0.18);
+      --accent: #225ec2;
+      --accent-2: #6b4ce6;
+      --accent-3: #096957;
+      --on-accent: #ffffff;
+      --accent-soft: rgba(34, 94, 194, 0.10);
+      --shadow-sm: 0 4px 16px rgba(15, 28, 52, 0.06);
+      --shadow-lg: 0 24px 60px rgba(15, 28, 52, 0.14);
+      --radius: 20px;
+      --nav-bg: rgba(244, 247, 252, 0.78);
+    }
+    body.dark {
+      --bg: #090e18;
+      --bg-elev: rgba(19, 26, 40, 0.78);
+      --surface: #121927;
+      --surface-2: #1a2436;
+      --ink: #f1f5fb;
+      --muted: #98a8bc;
+      --stroke: rgba(164, 194, 238, 0.12);
+      --stroke-strong: rgba(164, 194, 238, 0.24);
+      --accent: #7cb8ff;
+      --accent-2: #b49cff;
+      --accent-3: #6ce3c9;
+      --on-accent: #09111d;
+      --accent-soft: rgba(124, 184, 255, 0.14);
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.30);
+      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.55);
+      --nav-bg: rgba(9, 14, 24, 0.78);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-offset, 78px); }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* Ambient Hero Aura */
+    .aurora {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden;
+    }
+    .aurora::before, .aurora::after {
+      content: ""; position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.42;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .aurora::before {
+      width: 560px; height: 560px; top: -180px; left: -120px;
+      background: radial-gradient(circle, rgba(56, 134, 255, 0.52), transparent 70%);
+    }
+    .aurora::after {
+      width: 520px; height: 520px; top: -80px; right: -120px;
+      background: radial-gradient(circle, rgba(132, 92, 246, 0.44), transparent 70%);
+      animation-delay: -6s;
+    }
+    body.dark .aurora::before { opacity: 0.28; }
+    body.dark .aurora::after { opacity: 0.24; }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(45px, 30px) scale(1.1); }
+    }
+
+    /* Glass Sticky Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .nav-inner {
+      max-width: 1240px; margin: 0 auto; padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px;
+      color: var(--ink); letter-spacing: -0.01em;
+    }
+    .logo:hover { text-decoration: none; }
+    .logo-dot {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; color: var(--on-accent); font-size: 14px; font-weight: 800;
+      box-shadow: 0 4px 12px rgba(34, 94, 194, 0.35);
+    }
+    .ver-pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13px; font-weight: 600; }
+    .nav-links a { color: var(--muted); transition: color 0.15s; }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    @media (max-width: 1000px) {
+      .nav-inner { flex-wrap: wrap; row-gap: 4px; }
+      .nav-links { order: 3; width: 100%; gap: 16px; overflow-x: auto; white-space: nowrap; padding: 4px 2px; }
+      .nav-links a { flex: 0 0 auto; padding: 4px 0; }
+    }
+    @media (max-width: 560px) {
+      .nav-inner { padding: 8px 14px; }
+      .logo { gap: 6px; font-size: 13px; }
+      .logo-dot { flex: 0 0 28px; }
+      .nav-actions > a, .ver-pill { display: none; }
+    }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 22px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: 1px solid var(--stroke-strong); background: var(--surface); color: var(--ink);
+      padding: 9px 16px; border-radius: 11px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: transform 0.14s ease, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent; color: var(--on-accent);
+      box-shadow: 0 8px 22px rgba(34, 94, 194, 0.28);
+    }
+    .btn-primary:hover { color: var(--on-accent); filter: brightness(1.07); box-shadow: 0 10px 26px rgba(34, 94, 194, 0.38); }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 9px; }
+    .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    body.dark .btn.active { color: #09111d; }
+
+    /* Hero */
+    .hero { padding: 54px 0 36px; text-align: center; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 14px; border-radius: 999px;
+      background: var(--bg-elev); border: 1px solid var(--stroke);
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      backdrop-filter: blur(10px); margin-bottom: 18px;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2);
+    }
+    .hero h1 {
+      margin: 0 auto; max-width: 900px;
+      font-size: clamp(32px, 4.6vw, 54px); line-height: 1.15; letter-spacing: -0.03em; font-weight: 850;
+    }
+    .grad-text {
+      background: linear-gradient(125deg, var(--accent) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-sub {
+      margin: 16px auto 28px; max-width: 740px;
+      font-size: clamp(14px, 1.5vw, 17px); color: var(--muted);
+    }
+    .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+
+    /* Framed Panoramic Comparison Slider */
+    .bezel {
+      background: var(--bg-elev); border: 1px solid var(--stroke-strong);
+      border-radius: 24px; padding: 12px; box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(16px);
+    }
+    .bezel-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 2px 8px 10px; font-size: 12px; color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--stroke-strong); }
+    .dots span:nth-child(1) { background: #ff5f57; }
+    .dots span:nth-child(2) { background: #febc2e; }
+    .dots span:nth-child(3) { background: #28c840; }
+    .split-presets { display: flex; gap: 6px; }
+    @media (max-width: 560px) {
+      .bezel-bar { flex-wrap: wrap; gap: 8px; padding-inline: 2px; }
+      .bezel-bar > span { flex: 1; }
+      .split-presets { width: 100%; justify-content: center; }
+      .split-presets .btn { flex: 1; }
+    }
+
+    .compare-wrap {
+      position: relative; width: 100%; aspect-ratio: 1616 / 728;
+      border-radius: 15px; overflow: hidden; user-select: none; background: #0c1424;
+      cursor: ew-resize; touch-action: pan-y; --split: 50%;
+    }
+    .compare-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .compare-overlay { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+    .compare-handle {
+      position: absolute; top: 0; bottom: 0; left: var(--split); width: 3px; background: #fff;
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.55);
+    }
+    .compare-wrap[data-preset="light"] .tag-right, .compare-wrap[data-preset="dark"] .tag-left { visibility: hidden; }
+    .compare-wrap[data-preset="light"] .compare-knob { left: -21px; }
+    .compare-wrap[data-preset="dark"] .compare-knob { left: 21px; }
+    .compare-handle:focus-visible .compare-knob { outline: 3px solid var(--accent); }
+    .compare-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #111b27;
+      display: grid; place-items: center; font-weight: 800; font-size: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .compare-tag {
+      position: absolute; top: 14px; padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; backdrop-filter: blur(10px); pointer-events: none;
+    }
+    .tag-left { left: 14px; background: rgba(255, 255, 255, 0.86); color: #111b27; }
+    .tag-right { right: 14px; background: rgba(16, 23, 38, 0.84); color: #f1f5fb; }
+
+    /* Bento KPI Row */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      margin: 28px 0 68px;
+    }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi {
+      background: var(--bg-elev); border: 1px solid var(--stroke); border-radius: var(--radius);
+      padding: 20px 22px; backdrop-filter: blur(12px); box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s;
+    }
+    .kpi:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .kpi strong {
+      display: block; font-size: 28px; font-weight: 850; letter-spacing: -0.02em;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .kpi span { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+    /* Section Headings */
+    section.block { margin-bottom: 78px; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-kicker {
+      font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 6px;
+    }
+    .sec-head h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.025em; }
+    .sec-head p { margin: 8px 0 0; color: var(--muted); max-width: 720px; font-size: 15px; }
+
+    /* Interactive Widget Bus Playground */
+    .bus-playground {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: stretch;
+    }
+    @media (max-width: 920px) { .bus-playground { grid-template-columns: 1fr; } }
+    .glass-card {
+      background: var(--bg-elev); border: 1px solid var(--stroke); border-radius: var(--radius);
+      padding: 22px; backdrop-filter: blur(14px); box-shadow: var(--shadow-sm);
+    }
+    .bus-triggers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    @media (max-width: 560px) { .bus-triggers { grid-template-columns: 1fr; } }
+    .bus-btn {
+      text-align: left; padding: 13px 14px; border-radius: 14px;
+      border: 1px solid var(--stroke); background: var(--surface); color: var(--ink);
+      cursor: pointer; transition: all 0.16s ease; display: flex; flex-direction: column; gap: 3px;
+    }
+    .bus-btn:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .bus-btn strong { font-size: 14px; display: flex; align-items: center; gap: 6px; }
+    .bus-btn span { font-size: 12px; color: var(--muted); }
+    .bus-btn.danger:hover { border-color: #d9483b; }
+    .bus-log {
+      margin-top: 14px; padding: 11px 14px; border-radius: 12px;
+      background: #0f1624; color: #b9d4ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; min-height: 44px; display: flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(124, 184, 255, 0.22);
+    }
+    .bus-pulse {
+      width: 9px; height: 9px; border-radius: 50%; background: #34d399; flex-shrink: 0;
+    }
+    .bus-pulse.hot { background: #f87171; }
+
+    /* Interactive Live Kylin Pet Card */
+    .pet-stage {
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1.5px solid var(--stroke); transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .pet-stage.hot {
+      border-color: #e05245;
+      box-shadow: 0 0 0 4px rgba(224, 82, 69, 0.16);
+    }
+    .pet-stage.happy {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .pet-top { display: flex; justify-content: space-between; align-items: center; }
+    .pet-body { display: flex; align-items: center; gap: 18px; margin: 14px 0; }
+    .pet-avatar {
+      width: 112px; height: 112px; flex-shrink: 0; cursor: pointer;
+      background: transparent; border: none; padding: 0; border-radius: 14px;
+      transition: transform 0.18s cubic-bezier(.34,1.56,.64,1);
+    }
+    .pet-avatar svg { display: block; width: 100%; height: 100%; }
+    .pet-avatar:hover { transform: scale(1.06); }
+    .pet-avatar:active { transform: scale(0.94); }
+    .pet-bubble {
+      flex: 1; padding: 12px 14px; border-radius: 14px;
+      background: var(--accent-soft); border: 1px solid var(--stroke);
+      font-size: 13px; font-weight: 600; color: var(--ink);
+    }
+    @media (max-width: 400px) {
+      .pet-body { gap: 10px; }
+      .pet-avatar { width: 82px; height: 82px; }
+      .pet-bubble { min-width: 0; overflow-wrap: anywhere; }
+    }
+    .xp-track {
+      height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 8px 0 6px;
+    }
+    .xp-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s cubic-bezier(.22,1,.36,1);
+    }
+
+    /* Widget Gallery */
+    .gallery-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 20px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .search-box {
+      padding: 8px 13px; border-radius: 10px; border: 1px solid var(--stroke-strong);
+      background: var(--surface); color: var(--ink); font-size: 13px; min-width: min(190px, 100%); max-width: 100%;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .search-box::placeholder { color: var(--muted); opacity: 1; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(335px, 100%), 1fr)); gap: 18px; }
+    .gallery-empty { color: var(--muted); margin: 0; }
+    .w-card {
+      background: var(--surface); border: 1px solid var(--stroke); border-radius: var(--radius);
+      padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+      box-shadow: var(--shadow-sm); transition: transform 0.2s ease, border-color 0.2s, box-shadow 0.2s;
+    }
+    .w-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow-lg); }
+    .w-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .w-head h3 { margin: 0; font-size: 16px; }
+    .w-head p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+    .tag {
+      font-size: 11px; padding: 3px 9px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-weight: 700; white-space: nowrap;
+    }
+    .w-stage {
+      width: 100%; height: 312px; border: 0; border-radius: 14px; background: var(--surface-2);
+      display: grid; place-items: center; padding: 8px; cursor: zoom-in; position: relative;
+      overflow: hidden;
+    }
+    .w-stage img { width: auto; height: auto; max-width: 100%; max-height: 296px; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(10, 20, 38, 0.18)); transition: transform 0.2s; }
+    .w-stage:hover img { transform: scale(1.02); }
+    .zoom-hint {
+      position: absolute; right: 10px; bottom: 8px; font-size: 10px; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px; background: var(--bg-elev); color: var(--muted);
+      opacity: 0; transition: opacity 0.15s;
+    }
+    .w-stage:hover .zoom-hint, .w-stage:focus-visible .zoom-hint { opacity: 1; }
+    @media (hover: none) { .zoom-hint { opacity: 1; } }
+    .size-tabs { display: flex; gap: 6px; }
+    .size-tabs button { flex: 1; padding: 6px 0; font-size: 12px; }
+
+    /* Studio & Architecture Grid */
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 860px) { .split-2 { grid-template-columns: 1fr; } }
+    .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    @media (max-width: 520px) { .check-grid { grid-template-columns: 1fr; } }
+    .check-pill {
+      padding: 8px 11px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      background: rgba(18, 138, 116, 0.11); color: var(--accent-3);
+      border: 1px solid rgba(18, 138, 116, 0.22);
+    }
+
+    /* Install Tabs */
+    .code-box {
+      position: relative; margin-top: 12px; border-radius: 14px;
+      background: #0e1523; color: #dbe9fc; padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+      overflow-x: auto; border: 1px solid rgba(124, 184, 255, 0.18);
+    }
+    .code-box pre { margin: 0; white-space: pre-wrap; word-break: break-all; }
+
+    /* Lightbox Modal */
+    .modal-bg {
+      position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+      border: 0; margin: 0; background: transparent; color: var(--ink); place-items: center; padding: min(20px, 4vw);
+    }
+    .modal-bg[open] { display: grid; }
+    .modal-bg::backdrop { background: rgba(6, 10, 18, 0.72); backdrop-filter: blur(8px); }
+    body:has(.modal-bg[open]) { overflow: hidden; }
+    .modal {
+      width: min(980px, 100%); max-height: 90vh; overflow: auto;
+      background: var(--surface); border: 1px solid var(--stroke-strong);
+      border-radius: 22px; padding: clamp(12px, 3vw, 24px); box-shadow: var(--shadow-lg);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .modal-header > div { min-width: 0; overflow-wrap: anywhere; }
+    #modalClose { flex-shrink: 0; white-space: nowrap; }
+    .modal-previews {
+      display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: center;
+      padding: clamp(8px, 3vw, 20px); border-radius: 16px; background: var(--surface-2); margin: 16px 0;
+    }
+    .modal-previews figure { margin: 0; text-align: center; min-width: 0; max-width: 100%; }
+    .modal-previews figcaption { margin-top: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .modal-previews img { max-width: 100%; height: auto; filter: drop-shadow(0 8px 18px rgba(10, 20, 38, 0.2)); }
+
+    /* Simulated openKylin Toast */
+    .toast {
+      position: fixed; top: var(--nav-offset, 78px); right: 12px; z-index: 150; width: min(320px, calc(100% - 24px)); pointer-events: none;
+      background: var(--bg-elev); border: 1px solid var(--accent);
+      backdrop-filter: blur(18px); border-radius: 14px; padding: 12px 15px;
+      box-shadow: var(--shadow-lg);
+      transform: translateX(125%); opacity: 0; transition: all 0.3s cubic-bezier(.22,1,.36,1);
+    }
+    .toast.show { transform: translateX(0); opacity: 1; }
+    .toast strong { display: block; font-size: 13px; color: var(--ink); }
+    .toast span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Scroll Reveal */
+    .reveal-ready .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal-ready .reveal.visible, .reveal-ready .reveal:focus-within { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-ready .reveal { opacity: 1; transform: none; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .aurora::before, .aurora::after { animation: none; }
+    }
+
+    footer {
+      border-top: 1px solid var(--stroke); padding: 30px 0 48px;
+      text-align: center; color: var(--muted); font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <div class="toast" id="toast" role="status" aria-atomic="true">
+    <strong id="toastTitle">openKylin 桌面通知</strong>
+    <span id="toastBody"></span>
+  </div>
+
+  <nav class="navbar" aria-label="站点导航">
+    <div class="nav-inner">
+      <a class="logo" href="#top">
+        <span class="logo-dot">K</span>
+        <span>openKylin Desktop Widgets</span>
+        <span class="ver-pill">v1.1.0</span>
+      </a>
+      <div class="nav-links">
+        <a href="#panorama">全景对比</a>
+        <a href="#widget-bus">生态联动</a>
+        <a href="#gallery">14 款插件</a>
+        <a href="#studio">共建工坊</a>
+        <a href="#benchmark">性能基准</a>
+        <a href="#install">下载安装</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-sm" id="themeBtn">🌙 深色模式</button>
+        <a class="btn btn-sm btn-primary" href="https://github.com/DanTargaryen/openkylin-desktop-widgets/releases/tag/v1.1.0" target="_blank" rel="noopener">下载 v1.1.0</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="live-dot"></span>
+        <span>openKylin 3.0 SP1 · Peony 原生三档规范 · amd64 &amp; arm64 双架构已发布</span>
+      </div>
+      <h1>让 openKylin 桌面，<br><span class="grad-text">长出会对话的小插件生态</span></h1>
+      <p class="hero-sub">
+        14 款独立轻量化桌面插件 100% 覆盖日常高频场景，内置本地零网络 <strong>Widget Bus 跨插件联动总线</strong>、
+        <strong>Widget Studio 一句话可视化共建工坊</strong>与原生 <strong>Qt5 C++ 硬件采样/D-Bus 通知后端</strong>。
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/DanTargaryen/openkylin-desktop-widgets/releases/tag/v1.1.0" target="_blank" rel="noopener">⬇ 获取 v1.1.0 Release (17 个 .deb)</a>
+        <a class="btn" href="#widget-bus">⚡ 在线体验 Widget Bus 联动</a>
+        <a class="btn" href="https://github.com/DanTargaryen/openkylin-desktop-widgets" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+
+      <div class="bezel" id="panorama">
+        <div class="bezel-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span>左右拖动滑块实时对比 openKylin 浅色 / 深色 14 款桌面全景</span>
+          <div class="split-presets">
+            <button class="btn btn-sm" data-split="1" aria-pressed="false">浅色</button>
+            <button class="btn btn-sm active" data-split="0.5" aria-pressed="true">对比</button>
+            <button class="btn btn-sm" data-split="0" aria-pressed="false">深色</button>
+          </div>
+        </div>
+        <div class="compare-wrap" id="compareBox" aria-label="浅色与深色全景对比">
+          <img src="../atomic-widgets/desktop-showcase-dark.png" alt="深色主题 14 款桌面小插件全景" />
+          <div class="compare-overlay">
+            <img src="../atomic-widgets/desktop-showcase-light.png" alt="浅色主题 14 款桌面小插件全景" />
+          </div>
+          <div class="compare-handle" id="compareHandle" role="slider" tabindex="0"
+               aria-label="浅色全景显示比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <div class="compare-knob" aria-hidden="true">⇄</div>
+          </div>
+          <span class="compare-tag tag-left">浅色主题 · Light</span>
+          <span class="compare-tag tag-right">深色主题 · Dark</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid reveal">
+        <div class="kpi"><strong>14 / 14</strong><span>高频场景 100% 全覆盖 · 84 真实视图零警告</span></div>
+        <div class="kpi"><strong>1.65 MiB</strong><span>14 款独立 .deb 合计体积（均值 121.0 KiB）</span></div>
+        <div class="kpi"><strong>63.8 ms</strong><span>共享 QML 引擎大尺寸实例化与首帧均值</span></div>
+        <div class="kpi"><strong>24 / 24</strong><span>SP1 双进程事件总线精准送达 · ASan 零泄漏</span></div>
+      </div>
+    </section>
+
+    <!-- Interactive Widget Bus Playground -->
+    <section class="block reveal" id="widget-bus">
+      <div class="sec-head">
+        <div class="sec-kicker">王牌差异化 01 · Interactive Ecosystem</div>
+        <h2>Widget Bus 跨插件生态联动（在线试玩）</h2>
+        <p>
+          点击任一事件，观察桌宠「麟宝」切换表情、同步喝水，并解锁 <strong>Lv.3 红领结 / Lv.5 金冠</strong>。网页在浏览器里模拟事件总线和桌面通知。
+        </p>
+      </div>
+
+      <div class="bus-playground">
+        <div class="glass-card">
+          <strong>点击触发独立插件事件 → 广播至 Widget Bus</strong>
+          <div class="bus-triggers">
+            <button class="bus-btn" data-ev="task">
+              <strong>✅ 待办清单 · 勾选任务</strong>
+              <span>发布 <code>task.done</code> → 麟宝开心夸奖 (+4 亲密度)</span>
+            </button>
+            <button class="bus-btn" data-ev="focus">
+              <strong>🍅 番茄钟 · 专注完成</strong>
+              <span>发布 <code>focus.done</code> → 切换喝茶休息 (+10 亲密度)</span>
+            </button>
+            <button class="bus-btn" data-ev="water">
+              <strong>💧 喝水提醒 · 打卡 +1</strong>
+              <span>发布 <code>water.drink</code> → 实时同步喝水杯数 (+3)</span>
+            </button>
+            <button class="bus-btn" data-ev="posture">
+              <strong>🧘 久坐提醒 · 拉伸打卡</strong>
+              <span>发布 <code>posture.done</code> → 颈部放松鼓励 (+4)</span>
+            </button>
+            <button class="bus-btn danger" data-ev="hot" style="grid-column: 1 / -1;">
+              <strong>🔥 系统状态 · 模拟 CPU 负载飙升至 88%</strong>
+              <span>发布 <code>sys.hot</code> → 麟宝红脸流汗并显示模拟通知</span>
+            </button>
+          </div>
+          <div class="bus-log" id="busLog">
+            <span class="bus-pulse" id="busDot"></span>
+            <span id="busLogText" role="status">Widget Bus 演示已就绪，等待事件</span>
+          </div>
+        </div>
+
+        <div class="glass-card pet-stage" id="petCard">
+          <div class="pet-top">
+            <strong id="petTitle">麟宝 · Lv.2</strong>
+            <span class="tag" id="petBadge">水 4/8 杯 · 在线监听</span>
+          </div>
+          <div class="pet-body">
+            <button type="button" class="pet-avatar" id="petButton" aria-label="摸摸麟宝">
+              <svg id="petSvg" viewBox="0 0 120 120" aria-hidden="true"></svg>
+            </button>
+            <div class="pet-bubble" id="petBubble">点击左侧任意插件事件，或者直接点我摸摸头，看看 Lv.3 红领结和 Lv.5 金冠吧！</div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
+              <span id="petXpLabel">亲密度 Lv.2 (16/20)</span>
+              <span id="petUnlock">再 +4 解锁红领结</span>
+            </div>
+            <div class="xp-track"><div class="xp-fill" id="petXpFill" style="width:80%;"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+              <span style="font-size:11px;color:var(--muted);">提示：可直接点击麟宝头像摸头 (+2)</span>
+              <button class="btn btn-sm" id="petResetBtn">重置等级</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14-Widget Interactive Gallery -->
+    <section class="block reveal" id="gallery">
+      <div class="sec-head">
+        <div class="sec-kicker">14 / 14 Full Coverage · Three-Size Adaptive</div>
+        <h2>14 款独立插件三档交互图鉴</h2>
+        <p>每张预览图均由真实 Qt 5.15 QML 引擎按 1:1 逻辑像素渲染。支持按类别筛选、切换三档规格，点击任意预览图可弹出三档同屏对比窗口。</p>
+      </div>
+
+      <div class="gallery-bar">
+        <div class="filters" id="filterBar">
+          <button class="btn btn-sm active" data-cat="all">全部 14 款</button>
+          <button class="btn btn-sm" data-cat="atomic">本地原子 (9)</button>
+          <button class="btn btn-sm" data-cat="system">系统监控 (2)</button>
+          <button class="btn btn-sm" data-cat="network">联网插件 (1)</button>
+          <button class="btn btn-sm" data-cat="composite">组合场景 (2)</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input class="search-box" id="searchInput" type="search" aria-label="搜索插件名或功能" placeholder="搜索插件名或功能…" />
+          <button class="btn btn-sm" id="cardThemeBtn">预览卡片：浅色</button>
+        </div>
+      </div>
+      <div class="grid" id="widgetGrid"></div>
+      <p class="gallery-empty" id="galleryEmpty" role="status"></p>
+    </section>
+
+    <!-- Widget Studio & 8-Rule Audit -->
+    <section class="block reveal" id="studio">
+      <div class="sec-head">
+        <div class="sec-kicker">王牌差异化 02 · Community Co-Creation</div>
+        <h2>Widget Studio 可视化共建工坊 &amp; 8 项合规门禁</h2>
+        <p>呼应《一句话生成 openKylin 桌面小插件》：不仅交付 14 款成品，更交付一套让社区开发者 10 秒生成标准三档小插件的可视化沙箱工坊与自动化质检门禁。</p>
+      </div>
+
+      <div class="split-2">
+        <div class="glass-card">
+          <strong>4 套开箱即用的三档模板（一句话意图解析）</strong>
+          <p style="font-size:13px;color:var(--muted);margin:6px 0 14px;">
+            本地运行 <code>python3 atomic-widgets/studio.py</code> 即可在浏览器中输入一句话需求，实时生成 QML/JS 源码、渲染 Qt 三档深浅预览并导出可安装的 <code>.deb</code> 包：
+          </p>
+          <div style="display:grid;gap:9px;font-size:13px;">
+            <div style="padding:10px 12px;border-radius:12px;background:var(--surface-2);"><strong>☕ 目标打卡型 (counter)</strong> · 环形进度表盘 + 每日目标 + 自动接入 Widget Bus</div>
+            <div style="padding:10px 12px;border-radius:12px;background:var(--surface-2);"><strong>⏱ 快捷计时型 (timer)</strong> · 复用 <code>Countdown.js</code> + 预设档位 + D-Bus 到期弹窗</div>
+            <div style="padding:10px 12px;border-radius:12px;background:var(--surface-2);"><strong>✅ 轻巧清单型 (checklist)</strong> · 复用 <code>Todo.js</code> + 勾选同步鼓励桌宠「麟宝」</div>
+            <div style="padding:10px 12px;border-radius:12px;background:var(--surface-2);"><strong>✨ 灵感卡片型 (quote)</strong> · 语录轮播 + 点赞计数 + 自定义座右铭置顶</div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <strong>自动化 8 项合规与联网隐私审计门禁</strong>
+          <p style="font-size:13px;color:var(--muted);margin:6px 0 0;">
+            每次提交与工坊出包均强制通过 <code>validate-widgets.py</code> 与 CI 门禁，严守 openKylin 生态红线：
+          </p>
+          <div class="check-grid">
+            <div class="check-pill">✔ 1. 原生 WidgetItem 单根融合</div>
+            <div class="check-pill">✔ 2. 三档 ManagerVariants 校验</div>
+            <div class="check-pill">✔ 3. 深浅色 Token 视觉统一</div>
+            <div class="check-pill">✔ 4. 实例级状态持久化契约</div>
+            <div class="check-pill">✔ 5. 独立 .deb 安装卸载无残留</div>
+            <div class="check-pill">✔ 6. 静态拦截未声明网络调用</div>
+            <div class="check-pill">✔ 7. 源码 / 图标 / MIT 证完备</div>
+            <div class="check-pill">✔ 8. 100% 原创矢量资产合规</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benchmark -->
+    <section class="block reveal" id="benchmark">
+      <div class="sec-head">
+        <div class="sec-kicker">王牌差异化 03 · Empirical Lightweight Benchmark</div>
+        <h2>轻量化性能基准与双架构质量验证</h2>
+        <p>针对「轻量化桌面生态」目标，每次从当前工作树重打 14 个独立 `.deb` 并在模拟 Peony 共享 <code>QQmlEngine</code> 画布中量化实测，同步完成 SP1 ASan/LSan 零泄漏验证。</p>
+      </div>
+      <div class="glass-card">
+        <img src="../atomic-widgets/benchmark-report.png" alt="openKylin 桌面小插件 v1.1.0 轻量化性能基准图表" style="width:100%;border-radius:14px;border:1px solid var(--stroke);display:block;" />
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:13px;color:var(--muted);">
+          <span>SP1 实机与双架构 CI 验收：22 项 Node 单测 · 84 视图 UI 测试 · 双进程 24/24 总线送达 · ASan/LSan 0 泄漏</span>
+          <a class="btn btn-sm" href="https://github.com/DanTargaryen/openkylin-desktop-widgets/blob/v1.1.0/docs/benchmark.md">查看完整 Benchmark 明细 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install & Download -->
+    <section class="block reveal" id="install">
+      <div class="sec-head">
+        <div class="sec-kicker">Ready For openKylin 3.0 SP1</div>
+        <h2>一键安装与源码体验（v1.1.0）</h2>
+        <p>可从 GitHub Release 下载现成软件包（含 amd64 和 arm64 原生 C++ 后端），也可克隆源码运行模拟器和 Widget Studio。下载和仓库文档需要登录有权限的 GitHub 账号。</p>
+      </div>
+
+      <div class="glass-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;" id="installTabs">
+            <button class="btn btn-sm active" data-tab="release">Release 现成包安装</button>
+            <button class="btn btn-sm" data-tab="source">源码构建与测试</button>
+            <button class="btn btn-sm" data-tab="demo">启动模拟器 &amp; 工坊</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-sm" href="https://github.com/DanTargaryen/openkylin-desktop-widgets/releases/download/v1.1.0/peony-widget-sysinfo-backend_1.1.0_amd64.deb">⬇ amd64 后端</a>
+            <a class="btn btn-sm" href="https://github.com/DanTargaryen/openkylin-desktop-widgets/releases/download/v1.1.0/peony-widget-sysinfo-backend_1.1.0_arm64.deb">⬇ arm64 后端</a>
+            <button class="btn btn-sm btn-primary" id="copyInstallBtn">复制命令</button>
+          </div>
+        </div>
+        <div class="code-box"><pre id="installCode"></pre></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      openKylin 桌面小插件生态共建项目（实践题目 3-2 · v1.1.0） ·
+      <a href="https://github.com/DanTargaryen/openkylin-desktop-widgets" target="_blank" rel="noopener">GitHub 仓库</a> ·
+      <a href="https://github.com/DanTargaryen/openkylin-desktop-widgets/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0 Release</a> ·
+      <a href="https://github.com/DanTargaryen/openkylin-desktop-widgets/blob/v1.1.0/docs/architecture.md">架构白皮书</a> ·
+      <a href="https://github.com/DanTargaryen/openkylin-desktop-widgets/blob/v1.1.0/docs/presentation-and-recording.md">答辩与录屏指南</a> · MIT 许可证
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <dialog class="modal-bg" id="modalBg" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle" style="margin:0;font-size:20px;"></h3>
+          <p id="modalDesc" style="margin:4px 0 0;font-size:13px;color:var(--muted);"></p>
+        </div>
+        <button class="btn btn-sm" id="modalClose" autofocus>关闭 ✕</button>
+      </div>
+      <div class="modal-previews" id="modalPreviews"></div>
+      <div class="code-box" style="margin-top:0;"><pre id="modalCmd"></pre></div>
+    </div>
+  </dialog>
+
+  <script>
+    const WIDGETS = [
+      { key: "kylin-pet", zh: "桌宠伴侣「麟宝」", cat: "composite", badge: "组合 · 总线订阅", desc: "原创 Canvas 萌宠，Lv.3 领结 / Lv.5 金冠换装，响应 5 大插件实时联动" },
+      { key: "exam-assistant", zh: "考期小助手", cat: "composite", badge: "组合插件", desc: "考试倒计时 + 按截止日智能推荐「今天先做」+ 专注番茄钟" },
+      { key: "sys-monitor", zh: "系统状态", cat: "system", badge: "C++ · 总线广播", desc: "CPU/内存双环仪表盘、双通道趋势波形、磁盘条，高负载广播麟宝" },
+      { key: "net-speed", zh: "实时网速", cat: "system", badge: "C++ 系统监控", desc: "实时下载/上传速率、双色流量波形、网卡切换与会话累计" },
+      { key: "weather", zh: "极简天气", cat: "network", badge: "联网 · 隐私透明", desc: "16 城预设 + 任意城市搜索、3 日预报、本地缓存与内置隐私说明" },
+      { key: "word-card", zh: "单词卡", cat: "atomic", badge: "本地原子", desc: "80 词精选 CS/四六级词库，支持点击翻卡、错词本、自定义生词与重置" },
+      { key: "pomodoro", zh: "番茄钟", cat: "atomic", badge: "原子 · 总线广播", desc: "环形进度表盘、D-Bus 到期弹窗、完成后广播联动麟宝休息" },
+      { key: "schedule", zh: "日程表", cat: "atomic", badge: "本地原子", desc: "多日程与重要日期倒数，支持时间点，按日期自动排序置顶" },
+      { key: "posture", zh: "久坐提醒", cat: "atomic", badge: "原子 · 总线广播", desc: "4 套原创矢量拉伸小人指引、D-Bus 提醒与打卡联动桌宠" },
+      { key: "water", zh: "喝水提醒", cat: "atomic", badge: "原子 · 总线广播", desc: "每日杯数目标环形进度、D-Bus 提醒与打卡实时同步桌宠杯数" },
+      { key: "todo", zh: "待办清单", cat: "atomic", badge: "原子 · 总线广播", desc: "新增、勾选、筛选、清理已完成，完成任务广播麟宝夸奖" },
+      { key: "note", zh: "便签", cat: "atomic", badge: "本地原子", desc: "4 套自适应深浅色便签纸配色、标题与长文实时本地自动保存" },
+      { key: "countdown", zh: "倒计时", cat: "atomic", badge: "本地原子", desc: "00:01–99:59 自定义分秒、快捷预设、呼吸脉冲与 D-Bus 弹窗" },
+      { key: "converter", zh: "单位换算", cat: "atomic", badge: "本地原子", desc: "长度、重量、温度、存储、时间 5 大类换算，支持一键复制结果" }
+    ];
+
+    const INSTALL_SNIPPETS = {
+      release: `# 1. 从 v1.1.0 Release 下载全部 14 款插件 + 套件元包后执行：
+sudo apt install ./peony-widget-*_1.1.0_all.deb
+
+# 2. 按架构安装原生 Qt5 C++ 后端（启用真机 /proc 采集、Widget Bus 与 D-Bus 通知）：
+sudo apt install "./peony-widget-sysinfo-backend_1.1.0_$(dpkg --print-architecture).deb"`,
+      source: `git clone https://github.com/DanTargaryen/openkylin-desktop-widgets.git
+cd openkylin-desktop-widgets/atomic-widgets
+node --test tests/*.test.cjs       # 22 项核心逻辑单元测试
+python3 validate-widgets.py        # 8 项规范与联网隐私审计
+python3 tests/test_studio.py       # Widget Studio 4 模板与 API 端到端测试
+python3 build-deb.py && ./install.sh`,
+      demo: `cd openkylin-desktop-widgets/atomic-widgets
+python3 showcase.py                # 启动 14 款实时可交互 Peony 桌面模拟器
+python3 studio.py                  # 启动本地可视化 Widget Studio 一句话共建工坊
+python3 benchmark.py               # 复现 14 款插件轻量化性能基准报告`
+    };
+
+    /* Toast Helper */
+    let toastTimer = null;
+    function showToast(title, body) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastTitle").textContent = title;
+      document.getElementById("toastBody").textContent = body;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    function updatePressed(selector, active) {
+      document.querySelectorAll(selector).forEach(button => {
+        const pressed = active(button);
+        button.classList.toggle("active", pressed);
+        button.setAttribute("aria-pressed", String(pressed));
+      });
+    }
+
+    /* Theme Toggle */
+    let cardTheme = "light";
+    function setDark(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      document.getElementById("themeBtn").textContent = isDark ? "☀️ 浅色模式" : "🌙 深色模式";
+      cardTheme = isDark ? "dark" : "light";
+      document.getElementById("cardThemeBtn").textContent = "预览卡片：" + (isDark ? "深色" : "浅色");
+      renderGrid();
+      renderPet();
+    }
+    document.getElementById("themeBtn").addEventListener("click", () => setDark(!document.body.classList.contains("dark")));
+
+    /* Panoramic Slider */
+    const box = document.getElementById("compareBox");
+    const handle = document.getElementById("compareHandle");
+    let pointerId = null;
+    let split = 0.5;
+    function setSplit(ratio) {
+      split = Math.min(1, Math.max(0, ratio));
+      box.style.setProperty("--split", (split * 100) + "%");
+      box.dataset.preset = split === 0 ? "dark" : split === 1 ? "light" : "compare";
+      handle.setAttribute("aria-valuenow", String(Math.round(split * 100)));
+      updatePressed(".split-presets button", button => Number(button.dataset.split) === split);
+    }
+    setSplit(0.5);
+    const updateSplitX = x => {
+      const r = box.getBoundingClientRect();
+      setSplit((x - r.left) / r.width);
+    };
+    box.addEventListener("pointerdown", e => {
+      if (e.button !== 0 || pointerId !== null) return;
+      pointerId = e.pointerId;
+      box.setPointerCapture(pointerId);
+      updateSplitX(e.clientX);
+    });
+    box.addEventListener("pointermove", e => { if (e.pointerId === pointerId) updateSplitX(e.clientX); });
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+      box.addEventListener(type, e => { if (e.pointerId === pointerId) pointerId = null; });
+    }
+    handle.addEventListener("keydown", e => {
+      const next = { ArrowLeft: split - 0.05, ArrowDown: split - 0.05, ArrowRight: split + 0.05,
+                     ArrowUp: split + 0.05, Home: 0, End: 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      setSplit(next);
+    });
+    document.querySelectorAll(".split-presets button").forEach(b =>
+      b.addEventListener("click", () => setSplit(Number(b.dataset.split)))
+    );
+
+    /* Interactive Widget Bus + Live SVG Kylin Pet */
+    const idleMessage = "点击插件事件或摸摸麟宝，体验 Lv.3 红领结和 Lv.5 金冠。";
+    const idleLog = "Widget Bus 演示已就绪，等待事件";
+    const pet = { exp: 36, cups: 4, mood: "idle", msg: idleMessage };
+    let moodResetTimer = null;
+
+    function renderPet() {
+      const lv = Math.floor(pet.exp / 20) + 1;
+      const into = pet.exp % 20;
+      const dark = document.body.classList.contains("dark");
+      const stroke = dark ? "#8db8f0" : "#2c466b";
+      const bodyFill = dark ? "#ebf1f8" : "#ffffff";
+
+      document.getElementById("petTitle").textContent = `麟宝 · Lv.${lv}`;
+      document.getElementById("petBadge").textContent =
+        pet.mood === "hot" ? "🔥 高负载提醒" : `水 ${pet.cups}/8 杯 · 在线监听`;
+      document.getElementById("petBubble").textContent = pet.msg;
+      document.getElementById("petXpLabel").textContent = `亲密度 Lv.${lv} (${into}/20)`;
+      document.getElementById("petUnlock").textContent =
+        lv >= 5 ? "👑 已解锁金冠装扮" : (lv >= 3 ? `🎀 已解锁领结 · 距金冠还差 ${80 - pet.exp}` : `再 +${40 - pet.exp} 解锁红领结`);
+      document.getElementById("petXpFill").style.width = (into / 20 * 100) + "%";
+
+      const stage = document.getElementById("petCard");
+      stage.classList.toggle("hot", pet.mood === "hot");
+      stage.classList.toggle("happy", pet.mood === "happy");
+
+      const crest = lv >= 5
+        ? `<polygon data-outfit="crown" points="46,32 43,16 54,24 60,11 66,24 77,16 74,32" fill="#f5bf38" stroke="#9e6a0a" stroke-width="2" stroke-linejoin="round"/>`
+        : `<polygon points="55,31 60,17 65,31" fill="#f2b84b" stroke="#9e6b10" stroke-width="1.8" stroke-linejoin="round"/>`;
+
+      const bow = lv >= 3
+        ? `<g data-outfit="bow"><polygon points="60,84 48,78 48,90" fill="#dc4c5a"/><polygon points="60,84 72,78 72,90" fill="#dc4c5a"/><circle cx="60" cy="84" r="3.6" fill="#f7d060"/></g>`
+        : "";
+
+      let eyes = `<circle cx="48" cy="57" r="4.6" fill="#243242"/><circle cx="72" cy="57" r="4.6" fill="#243242"/><circle cx="46.6" cy="55.4" r="1.6" fill="#fff"/><circle cx="70.6" cy="55.4" r="1.6" fill="#fff"/>`;
+      if (pet.mood === "happy" || pet.mood === "break") {
+        eyes = `<path d="M43 58 Q48 51 53 58 M67 58 Q72 51 77 58" fill="none" stroke="#243242" stroke-width="2.6" stroke-linecap="round"/>`;
+      } else if (pet.mood === "hot") {
+        eyes = `<path d="M43 53 L51 57 L43 61 M77 53 L69 57 L77 61" fill="none" stroke="#243242" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+      }
+
+      let prop = "";
+      if (pet.mood === "happy") {
+        prop = `<path d="M95 32 c0-4 6-6 8-1 c2-5 8-3 8 1 c0 5-8 10-8 10 s-8-5-8-10z" fill="#ef5a74"/>`;
+      } else if (pet.mood === "break") {
+        prop = `<rect x="88" y="34" width="14" height="11" rx="2" fill="#3da579"/><path d="M92 31 v-5 M98 31 v-5" stroke="#7fd1ac" stroke-width="2" stroke-linecap="round"/>`;
+      } else if (pet.mood === "hot") {
+        prop = `<path data-effect="sweat" d="M96 24 Q104 35 96 41 Q88 35 96 24z" fill="#3ba9e8"/><path d="M22 44 Q18 35 22 26 M30 44 Q26 35 30 26" fill="none" stroke="#e65c42" stroke-width="2.2" stroke-linecap="round"/>`;
+      }
+
+      const blush = pet.mood === "hot" ? "rgba(236,76,62,0.58)" : "rgba(242,130,130,0.42)";
+      document.getElementById("petSvg").innerHTML = `
+        <ellipse cx="60" cy="103" rx="26" ry="6" fill="rgba(30,50,80,0.14)"/>
+        <path d="M46 36 Q28 14 26 48 Z" fill="${bodyFill}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M74 36 Q92 14 94 48 Z" fill="${bodyFill}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M44 37 Q32 23 31 44 Z" fill="#f4b2b2"/>
+        <path d="M76 37 Q88 23 89 44 Z" fill="#f4b2b2"/>
+        ${crest}
+        <ellipse cx="60" cy="60" rx="34" ry="30" fill="${bodyFill}" stroke="${stroke}" stroke-width="2.8"/>
+        <ellipse cx="39" cy="66" rx="8" ry="4.5" fill="${blush}"/>
+        <ellipse cx="81" cy="66" rx="8" ry="4.5" fill="${blush}"/>
+        ${eyes}
+        <path d="M54 67 Q57 71 60 67 Q63 71 66 67" fill="none" stroke="#243242" stroke-width="2.2" stroke-linecap="round"/>
+        ${bow}
+        <ellipse cx="42" cy="83" rx="9" ry="6" fill="${bodyFill}" stroke="${stroke}" stroke-width="2.2"/>
+        <ellipse cx="78" cy="83" rx="9" ry="6" fill="${bodyFill}" stroke="${stroke}" stroke-width="2.2"/>
+        ${prop}
+      `;
+    }
+
+    function triggerBus(ev) {
+      const dot = document.getElementById("busDot");
+      const log = document.getElementById("busLogText");
+      dot.classList.remove("hot");
+      const prevLv = Math.floor(pet.exp / 20) + 1;
+
+      if (ev === "task") {
+        pet.exp += 4; pet.mood = "happy";
+        pet.msg = "完成「准备课程答辩 PPT」真棒！(+4 亲密度)";
+        log.textContent = `[Widget Bus] todo → kylin-pet · type="task.done" · exp +4`;
+      } else if (ev === "focus") {
+        pet.exp += 10; pet.mood = "break";
+        pet.msg = "番茄钟专注达成！喝杯热茶歇一歇 (+10 亲密度)";
+        log.textContent = `[Widget Bus] pomodoro → kylin-pet · type="focus.done" · exp +10`;
+        showToast("番茄钟 · 专注完成", "已完成一轮专注，并同步触发桌宠休息动画！");
+      } else if (ev === "water") {
+        pet.exp += 3; pet.cups += 1; pet.mood = "happy";
+        pet.msg = `收到喝水打卡！今日已喝 ${pet.cups} 杯 (+3 亲密度)`;
+        log.textContent = `[Widget Bus] water → kylin-pet · type="water.drink" · cups=${pet.cups}`;
+      } else if (ev === "posture") {
+        pet.exp += 4; pet.mood = "happy";
+        pet.msg = "完成颈部侧倾拉伸！肩颈轻松多了 (+4 亲密度)";
+        log.textContent = `[Widget Bus] posture → kylin-pet · type="posture.done" · exp +4`;
+      } else if (ev === "hot") {
+        pet.mood = "hot"; dot.classList.add("hot");
+        pet.msg = "CPU 负载 88%，电脑有点发烫啦！注意散热哦～";
+        log.textContent = `[Widget Bus] sys-monitor → kylin-pet · type="sys.hot" · cpu=88%`;
+        showToast("麟宝 · 高负载警报", "模拟 CPU 负载达到 88%，麟宝进入过热提醒。");
+      } else if (ev === "pet") {
+        pet.exp += 2; pet.mood = "happy";
+        pet.msg = "嘿嘿，摸摸头好舒服～ (+2 亲密度)";
+        log.textContent = `[Local] 轻点桌宠摸摸头 · exp +2`;
+      }
+
+      const newLv = Math.floor(pet.exp / 20) + 1;
+      if (newLv > prevLv) {
+        if (newLv === 3) showToast("麟宝升级啦 · Lv.3", "恭喜解锁全新「红领结」成长装扮！");
+        else if (newLv === 5) showToast("麟宝升级啦 · Lv.5", "恭喜解锁「金色小皇冠」顶级装扮！");
+      }
+      renderPet();
+      clearTimeout(moodResetTimer);
+      moodResetTimer = setTimeout(() => {
+        pet.mood = "idle";
+        pet.msg = idleMessage;
+        dot.classList.remove("hot");
+        log.textContent = idleLog;
+        renderPet();
+      }, 6500);
+    }
+
+    document.querySelectorAll(".bus-btn").forEach(b => b.addEventListener("click", () => triggerBus(b.dataset.ev)));
+    document.getElementById("petButton").addEventListener("click", () => triggerBus("pet"));
+    document.getElementById("petResetBtn").addEventListener("click", () => {
+      clearTimeout(moodResetTimer);
+      clearTimeout(toastTimer);
+      document.getElementById("toast").classList.remove("show");
+      document.getElementById("busDot").classList.remove("hot");
+      document.getElementById("busLogText").textContent = idleLog;
+      pet.exp = 36; pet.cups = 4; pet.mood = "idle";
+      pet.msg = "已重置到 Lv.2。再获得 4 点亲密度即可解锁红领结。";
+      renderPet();
+    });
+
+    /* Gallery + Search + Lightbox */
+    let activeCat = "all";
+    let searchQuery = "";
+    const sizeState = Object.fromEntries(WIDGETS.map(w => [w.key, "large"]));
+    const modal = document.getElementById("modalBg");
+    let modalTrigger = null;
+
+    function renderGrid() {
+      const grid = document.getElementById("widgetGrid");
+      const q = searchQuery.trim().toLowerCase();
+      const list = WIDGETS.filter(w =>
+        (activeCat === "all" || w.cat === activeCat) &&
+        (!q || w.zh.toLowerCase().includes(q) || w.desc.toLowerCase().includes(q) || w.key.includes(q))
+      );
+      document.getElementById("galleryEmpty").textContent = list.length ? "" : "没有匹配的插件。可更换关键词或清除筛选。";
+      grid.innerHTML = list.map(w => {
+        const sz = sizeState[w.key];
+        const src = `../atomic-widgets/assets/previews/${w.key}/${sz}-${cardTheme}.png`;
+        return `
+          <article class="w-card">
+            <div class="w-head">
+              <div><h3>${w.zh}</h3><p>${w.desc}</p></div>
+              <span class="tag">${w.badge}</span>
+            </div>
+            <button type="button" class="w-stage" data-open="${w.key}" aria-label="${w.zh}：对比三档预览">
+              <img src="${src}" alt="${w.zh} ${sz}" loading="lazy" />
+              <span class="zoom-hint">点击放大对比三档</span>
+            </button>
+            <div class="size-tabs">
+              ${[["small","小 136×136"],["medium","中 296×136"],["large","大 296×296"]].map(([k, lbl]) =>
+                `<button class="btn btn-sm ${sz===k?"active":""}" data-key="${w.key}" data-size="${k}" aria-pressed="${sz===k}">${lbl}</button>`
+              ).join("")}
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function openModal(key, trigger) {
+      const w = WIDGETS.find(item => item.key === key);
+      if (!w) return;
+      document.getElementById("modalTitle").textContent = `${w.zh} (${w.key})`;
+      document.getElementById("modalDesc").textContent = w.desc;
+      document.getElementById("modalPreviews").innerHTML = [
+        ["small", "小 · 136 × 136"],
+        ["medium", "中 · 296 × 136"],
+        ["large", "大 · 296 × 296"]
+      ].map(([sz, lbl]) => `
+        <figure>
+          <img src="../atomic-widgets/assets/previews/${w.key}/${sz}-${cardTheme}.png" alt="${w.zh} ${sz}" />
+          <figcaption>${lbl}</figcaption>
+        </figure>
+      `).join("");
+      document.getElementById("modalCmd").textContent =
+        `# 单独安装此插件 (v1.1.0)\nsudo apt install ./peony-widget-${w.key}_1.1.0_all.deb`;
+      modalTrigger = trigger;
+      modal.showModal();
+    }
+
+    document.getElementById("widgetGrid").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-key]");
+      if (btn) {
+        const { key, size } = btn.dataset;
+        sizeState[key] = size;
+        renderGrid();
+        document.querySelector(`button[data-key="${key}"][data-size="${size}"]`).focus({preventScroll: true});
+        return;
+      }
+      const stage = e.target.closest("[data-open]");
+      if (stage) openModal(stage.dataset.open, stage);
+    });
+    document.getElementById("modalClose").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.close();
+    });
+    modal.addEventListener("close", () => {
+      if (modalTrigger?.isConnected) modalTrigger.focus({preventScroll: true});
+      modalTrigger = null;
+    });
+
+    document.getElementById("filterBar").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-cat]");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      updatePressed("#filterBar button", button => button === btn);
+      renderGrid();
+    });
+    document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderGrid(); });
+    document.getElementById("cardThemeBtn").addEventListener("click", e => {
+      cardTheme = cardTheme === "light" ? "dark" : "light";
+      e.target.textContent = "预览卡片：" + (cardTheme === "dark" ? "深色" : "浅色");
+      renderGrid();
+    });
+
+    /* Install Tabs & Copy */
+    let activeInstall = "release";
+    let copyTimer = null;
+    function renderInstall() {
+      document.getElementById("installCode").textContent = INSTALL_SNIPPETS[activeInstall];
+    }
+    document.getElementById("installTabs").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-tab]");
+      if (!btn) return;
+      activeInstall = btn.dataset.tab;
+      updatePressed("#installTabs button", button => button === btn);
+      renderInstall();
+    });
+    document.getElementById("copyInstallBtn").addEventListener("click", async e => {
+      const button = e.currentTarget;
+      clearTimeout(copyTimer);
+      button.textContent = "复制命令";
+      try {
+        await navigator.clipboard.writeText(INSTALL_SNIPPETS[activeInstall]);
+        button.textContent = "已复制 ✓";
+        showToast("安装命令已复制", "可以直接粘贴到 openKylin 终端执行。");
+        copyTimer = setTimeout(() => button.textContent = "复制命令", 1600);
+      } catch {
+        const selection = window.getSelection();
+        const code = document.createRange();
+        code.selectNodeContents(document.getElementById("installCode"));
+        selection.removeAllRanges();
+        selection.addRange(code);
+        showToast("命令已选中", "请使用 Ctrl+C 或 ⌘C 手动复制。");
+      }
+    });
+
+    const nav = document.querySelector(".navbar");
+    const updateNavOffset = () => document.documentElement.style.setProperty("--nav-offset", (nav.offsetHeight + 10) + "px");
+    updateNavOffset();
+    new ResizeObserver(updateNavOffset).observe(nav);
+
+    /* Scroll Reveal */
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("reveal-ready");
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add("visible");
+            io.unobserve(en.target);
+          }
+        });
+      });
+      document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    }
+
+    updatePressed("#filterBar button", button => button.dataset.cat === activeCat);
+    updatePressed("#installTabs button", button => button.dataset.tab === activeInstall);
+    renderPet();
+    renderGrid();
+    renderInstall();
+  </script>
+</body>
+</html>
