@@ -469,7 +469,7 @@
       </div>
       <div class="nav-actions">
         <button class="btn btn-sm" id="themeBtn">🌙 深色模式</button>
-        <a class="btn btn-sm btn-primary" href="https://github.com/DanTargaryen/openkylin-desktop-widgets/releases/tag/v1.1.0" target="_blank" rel="noopener">下载 v1.1.0</a>
+        <a class="btn btn-sm btn-primary" href="#install">安装 v1.1.0</a>
       </div>
     </div>
   </nav>
@@ -478,7 +478,7 @@
     <section class="hero">
       <div class="hero-eyebrow">
         <span class="live-dot"></span>
-        <span>openKylin 3.0 SP1 · Peony 原生三档规范 · amd64 &amp; arm64 双架构已发布</span>
+        <span>openKylin 3.0 SP1 · Peony 原生三档规范 · 支持 amd64 与 arm64</span>
       </div>
       <h1>让 openKylin 桌面，<br><span class="grad-text">长出会对话的小插件生态</span></h1>
       <p class="hero-sub">
@@ -486,9 +486,9 @@
         <strong>Widget Studio 一句话可视化共建工坊</strong>与原生 <strong>Qt5 C++ 硬件采样/D-Bus 通知后端</strong>。
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="https://github.com/DanTargaryen/openkylin-desktop-widgets/releases/tag/v1.1.0" target="_blank" rel="noopener">⬇ 获取 v1.1.0 Release (17 个 .deb)</a>
+        <a class="btn btn-primary" href="#install">从源码安装 v1.1.0</a>
         <a class="btn" href="#widget-bus">⚡ 在线体验 Widget Bus 联动</a>
-        <a class="btn" href="https://github.com/DanTargaryen/openkylin-desktop-widgets" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a class="btn" href="https://gitee.com/openkylin/openkylin-desktop-widgets" target="_blank" rel="noopener">Gitee 仓库</a>
       </div>
 
       <div class="bezel" id="panorama">
@@ -667,7 +667,7 @@
         <img src="../atomic-widgets/benchmark-report.png" alt="openKylin 桌面小插件 v1.1.0 轻量化性能基准图表" style="width:100%;border-radius:14px;border:1px solid var(--stroke);display:block;" />
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:13px;color:var(--muted);">
           <span>SP1 实机与双架构 CI 验收：22 项 Node 单测 · 84 视图 UI 测试 · 双进程 24/24 总线送达 · ASan/LSan 0 泄漏</span>
-          <a class="btn btn-sm" href="https://github.com/DanTargaryen/openkylin-desktop-widgets/blob/v1.1.0/docs/benchmark.md">查看完整 Benchmark 明细 →</a>
+          <a class="btn btn-sm" href="https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/docs/benchmark.md">查看完整 Benchmark 明细 →</a>
         </div>
       </div>
     </section>
@@ -677,19 +677,18 @@
       <div class="sec-head">
         <div class="sec-kicker">Ready For openKylin 3.0 SP1</div>
         <h2>一键安装与源码体验（v1.1.0）</h2>
-        <p>可从 GitHub Release 下载现成软件包（含 amd64 和 arm64 原生 C++ 后端），也可克隆源码运行模拟器和 Widget Studio。下载和仓库文档需要登录有权限的 GitHub 账号。</p>
+        <p>从 Gitee 克隆公开源码，构建并安装 14 款插件。可在 amd64 或 arm64 上单独构建原生后端，也可运行模拟器和 Widget Studio。</p>
       </div>
 
       <div class="glass-card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <div style="display:flex;gap:8px;flex-wrap:wrap;" id="installTabs">
-            <button class="btn btn-sm active" data-tab="release">Release 现成包安装</button>
-            <button class="btn btn-sm" data-tab="source">源码构建与测试</button>
+            <button class="btn btn-sm active" data-tab="source">源码构建与安装</button>
+            <button class="btn btn-sm" data-tab="backend">构建原生后端</button>
             <button class="btn btn-sm" data-tab="demo">启动模拟器 &amp; 工坊</button>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-sm" href="https://github.com/DanTargaryen/openkylin-desktop-widgets/releases/download/v1.1.0/peony-widget-sysinfo-backend_1.1.0_amd64.deb">⬇ amd64 后端</a>
-            <a class="btn btn-sm" href="https://github.com/DanTargaryen/openkylin-desktop-widgets/releases/download/v1.1.0/peony-widget-sysinfo-backend_1.1.0_arm64.deb">⬇ arm64 后端</a>
+            <a class="btn btn-sm" href="https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/atomic-widgets/README.md">安装说明</a>
             <button class="btn btn-sm btn-primary" id="copyInstallBtn">复制命令</button>
           </div>
         </div>
@@ -701,10 +700,10 @@
   <footer>
     <div class="container">
       openKylin 桌面小插件生态共建项目（实践题目 3-2 · v1.1.0） ·
-      <a href="https://github.com/DanTargaryen/openkylin-desktop-widgets" target="_blank" rel="noopener">GitHub 仓库</a> ·
-      <a href="https://github.com/DanTargaryen/openkylin-desktop-widgets/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0 Release</a> ·
-      <a href="https://github.com/DanTargaryen/openkylin-desktop-widgets/blob/v1.1.0/docs/architecture.md">架构白皮书</a> ·
-      <a href="https://github.com/DanTargaryen/openkylin-desktop-widgets/blob/v1.1.0/docs/presentation-and-recording.md">答辩与录屏指南</a> · MIT 许可证
+      <a href="https://gitee.com/openkylin/openkylin-desktop-widgets" target="_blank" rel="noopener">Gitee 仓库</a> ·
+      <a href="https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/atomic-widgets/README.md">安装说明</a> ·
+      <a href="https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/docs/architecture.md">架构白皮书</a> ·
+      <a href="https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/docs/presentation-and-recording.md">答辩与录屏指南</a> · MIT 许可证
     </div>
   </footer>
 
@@ -742,17 +741,14 @@
     ];
 
     const INSTALL_SNIPPETS = {
-      release: `# 1. 从 v1.1.0 Release 下载全部 14 款插件 + 套件元包后执行：
-sudo apt install ./peony-widget-*_1.1.0_all.deb
-
-# 2. 按架构安装原生 Qt5 C++ 后端（启用真机 /proc 采集、Widget Bus 与 D-Bus 通知）：
-sudo apt install "./peony-widget-sysinfo-backend_1.1.0_$(dpkg --print-architecture).deb"`,
-      source: `git clone https://github.com/DanTargaryen/openkylin-desktop-widgets.git
+      source: `git clone https://gitee.com/openkylin/openkylin-desktop-widgets.git
 cd openkylin-desktop-widgets/atomic-widgets
-node --test tests/*.test.cjs       # 22 项核心逻辑单元测试
-python3 validate-widgets.py        # 8 项规范与联网隐私审计
-python3 tests/test_studio.py       # Widget Studio 4 模板与 API 端到端测试
-python3 build-deb.py && ./install.sh`,
+python3 build-deb.py
+./install.sh`,
+      backend: `cd openkylin-desktop-widgets/atomic-widgets
+sudo apt install build-essential cmake qtbase5-dev qtdeclarative5-dev
+./sysinfo-backend/build-backend-deb.sh
+sudo apt install "./dist/peony-widget-sysinfo-backend_1.1.0_$(dpkg --print-architecture).deb"`,
       demo: `cd openkylin-desktop-widgets/atomic-widgets
 python3 showcase.py                # 启动 14 款实时可交互 Peony 桌面模拟器
 python3 studio.py                  # 启动本地可视化 Widget Studio 一句话共建工坊
@@ -1055,7 +1051,7 @@ python3 benchmark.py               # 复现 14 款插件轻量化性能基准报
     });
 
     /* Install Tabs & Copy */
-    let activeInstall = "release";
+    let activeInstall = "source";
     let copyTimer = null;
     function renderInstall() {
       document.getElementById("installCode").textContent = INSTALL_SNIPPETS[activeInstall];
