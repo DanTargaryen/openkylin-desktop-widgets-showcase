@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="data:," />
   <title>openKylin 桌面小插件生态共建套件 v1.1.0</title>
-  <meta name="description" content="14 款独立 Peony 桌面小插件、Widget Bus 跨插件生态联动、Widget Studio 可视化共建工坊与 Qt5 C++ 原生双架构硬件采集。" />
+  <meta name="description" content="16 款独立 Peony 桌面小插件，新增专注计划与配色对比度。支持三档尺寸、深浅主题、Widget Bus 跨插件生态联动、Widget Studio 可视化共建工坊与 Qt5 C++ 原生双架构硬件采集。" />
   <style>
     :root {
       --bg: #f4f7fc;
@@ -172,6 +172,12 @@
       margin: 16px auto 28px; max-width: 740px;
       font-size: clamp(14px, 1.5vw, 17px); color: var(--muted);
     }
+    .hero-preview {
+      padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer;
+      font: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px;
+      text-underline-offset: 4px; white-space: nowrap;
+    }
+    .hero-preview:hover { color: var(--accent-2); }
     .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
 
     /* Framed Panoramic Comparison Slider */
@@ -462,7 +468,7 @@
       <div class="nav-links">
         <a href="#panorama">全景对比</a>
         <a href="#widget-bus">生态联动</a>
-        <a href="#gallery">14 款插件</a>
+        <a href="#gallery">16 款插件</a>
         <a href="#studio">共建工坊</a>
         <a href="#benchmark">性能基准</a>
         <a href="#install">下载安装</a>
@@ -482,8 +488,8 @@
       </div>
       <h1>让 openKylin 桌面，<br><span class="grad-text">长出会对话的小插件生态</span></h1>
       <p class="hero-sub">
-        14 款独立轻量化桌面插件 100% 覆盖日常高频场景，内置本地零网络 <strong>Widget Bus 跨插件联动总线</strong>、
-        <strong>Widget Studio 一句话可视化共建工坊</strong>与原生 <strong>Qt5 C++ 硬件采样/D-Bus 通知后端</strong>。
+        16 款独立桌面插件，新增<button class="hero-preview" type="button" data-preview="focus-plan" aria-haspopup="dialog">专注计划</button>和<button class="hero-preview" type="button" data-preview="text-contrast" aria-haspopup="dialog">配色对比度</button>。<br>
+        用 <strong>Widget Bus</strong> 联动桌面插件，或用 <strong>Widget Studio</strong> 制作自己的小工具。
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#install">从源码安装 v1.1.0</a>
@@ -494,7 +500,7 @@
       <div class="bezel" id="panorama">
         <div class="bezel-bar">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span>左右拖动滑块实时对比 openKylin 浅色 / 深色 14 款桌面全景</span>
+          <span>原有 14 款桌面全景 · 拖动滑块对比深浅主题</span>
           <div class="split-presets">
             <button class="btn btn-sm" data-split="1" aria-pressed="false">浅色</button>
             <button class="btn btn-sm active" data-split="0.5" aria-pressed="true">对比</button>
@@ -502,9 +508,9 @@
           </div>
         </div>
         <div class="compare-wrap" id="compareBox" aria-label="浅色与深色全景对比">
-          <img src="../atomic-widgets/desktop-showcase-dark.png" alt="深色主题 14 款桌面小插件全景" />
+          <img src="../atomic-widgets/desktop-showcase-dark.png" alt="原有 14 款桌面小插件深色全景" />
           <div class="compare-overlay">
-            <img src="../atomic-widgets/desktop-showcase-light.png" alt="浅色主题 14 款桌面小插件全景" />
+            <img src="../atomic-widgets/desktop-showcase-light.png" alt="原有 14 款桌面小插件浅色全景" />
           </div>
           <div class="compare-handle" id="compareHandle" role="slider" tabindex="0"
                aria-label="浅色全景显示比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
@@ -516,9 +522,9 @@
       </div>
 
       <div class="kpi-grid reveal">
-        <div class="kpi"><strong>14 / 14</strong><span>高频场景 100% 全覆盖 · 84 真实视图零警告</span></div>
-        <div class="kpi"><strong>1.65 MiB</strong><span>14 款独立 .deb 合计体积（均值 121.0 KiB）</span></div>
-        <div class="kpi"><strong>63.8 ms</strong><span>共享 QML 引擎大尺寸实例化与首帧均值</span></div>
+        <div class="kpi"><strong>16 款</strong><span>独立安装 · 15 款可离线使用</span></div>
+        <div class="kpi"><strong>96 个视图</strong><span>每款 3 档尺寸 × 2 种主题</span></div>
+        <div class="kpi"><strong>45 / 45</strong><span>插件逻辑单元测试全部通过</span></div>
         <div class="kpi"><strong>24 / 24</strong><span>SP1 双进程事件总线精准送达 · ASan 零泄漏</span></div>
       </div>
     </section>
@@ -590,18 +596,18 @@
       </div>
     </section>
 
-    <!-- 14-Widget Interactive Gallery -->
+    <!-- Interactive widget gallery -->
     <section class="block reveal" id="gallery">
       <div class="sec-head">
-        <div class="sec-kicker">14 / 14 Full Coverage · Three-Size Adaptive</div>
-        <h2>14 款独立插件三档交互图鉴</h2>
-        <p>每张预览图均由真实 Qt 5.15 QML 引擎按 1:1 逻辑像素渲染。支持按类别筛选、切换三档规格，点击任意预览图可弹出三档同屏对比窗口。</p>
+        <div class="sec-kicker">16 Widgets · Three Sizes · Two Themes</div>
+        <h2>16 款独立插件三档交互图鉴</h2>
+        <p>点击卡片可并排比较三档尺寸并查看单独安装命令。全部 96 张预览均由 Qt 5.15 QML 引擎渲染。</p>
       </div>
 
       <div class="gallery-bar">
         <div class="filters" id="filterBar">
-          <button class="btn btn-sm active" data-cat="all">全部 14 款</button>
-          <button class="btn btn-sm" data-cat="atomic">本地原子 (9)</button>
+          <button class="btn btn-sm active" data-cat="all">全部 16 款</button>
+          <button class="btn btn-sm" data-cat="atomic">本地原子 (11)</button>
           <button class="btn btn-sm" data-cat="system">系统监控 (2)</button>
           <button class="btn btn-sm" data-cat="network">联网插件 (1)</button>
           <button class="btn btn-sm" data-cat="composite">组合场景 (2)</button>
@@ -620,7 +626,7 @@
       <div class="sec-head">
         <div class="sec-kicker">王牌差异化 02 · Community Co-Creation</div>
         <h2>Widget Studio 可视化共建工坊 &amp; 8 项合规门禁</h2>
-        <p>呼应《一句话生成 openKylin 桌面小插件》：不仅交付 14 款成品，更交付一套让社区开发者 10 秒生成标准三档小插件的可视化沙箱工坊与自动化质检门禁。</p>
+        <p>除了直接安装这 16 款插件，你也可以在 Widget Studio 中用一句话生成自己的三档插件，再预览、检查和打包。</p>
       </div>
 
       <div class="split-2">
@@ -660,13 +666,13 @@
     <section class="block reveal" id="benchmark">
       <div class="sec-head">
         <div class="sec-kicker">王牌差异化 03 · Empirical Lightweight Benchmark</div>
-        <h2>轻量化性能基准与双架构质量验证</h2>
-        <p>针对「轻量化桌面生态」目标，每次从当前工作树重打 14 个独立 `.deb` 并在模拟 Peony 共享 <code>QQmlEngine</code> 画布中量化实测，同步完成 SP1 ASan/LSan 零泄漏验证。</p>
+        <h2>性能基准与双架构验证（原有 14 款）</h2>
+        <p>原有 14 款插件的安装包合计 1.65 MiB，在共享 <code>QQmlEngine</code> 中加载大尺寸卡片的平均首帧耗时为 63.8 ms。下图数据未包含新增的专注计划和配色对比度。</p>
       </div>
       <div class="glass-card">
         <img src="../atomic-widgets/benchmark-report.png" alt="openKylin 桌面小插件 v1.1.0 轻量化性能基准图表" style="width:100%;border-radius:14px;border:1px solid var(--stroke);display:block;" />
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:13px;color:var(--muted);">
-          <span>SP1 实机与双架构 CI 验收：22 项 Node 单测 · 84 视图 UI 测试 · 双进程 24/24 总线送达 · ASan/LSan 0 泄漏</span>
+          <span>本轮基准记录 · 22 项 Node 单测 · 84 个界面视图 · 双进程总线送达 24/24 · ASan/LSan 0 泄漏</span>
           <a class="btn btn-sm" href="https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/docs/benchmark.md">查看完整 Benchmark 明细 →</a>
         </div>
       </div>
@@ -677,7 +683,7 @@
       <div class="sec-head">
         <div class="sec-kicker">Ready For openKylin 3.0 SP1</div>
         <h2>一键安装与源码体验（v1.1.0）</h2>
-        <p>从 Gitee 克隆公开源码，构建并安装 14 款插件。可在 amd64 或 arm64 上单独构建原生后端，也可运行模拟器和 Widget Studio。</p>
+        <p>从 Gitee 克隆公开源码，构建并安装 16 款插件。可在 amd64 或 arm64 上单独构建原生后端，也可运行模拟器和 Widget Studio。</p>
       </div>
 
       <div class="glass-card">
@@ -714,6 +720,7 @@
         <div>
           <h3 id="modalTitle" style="margin:0;font-size:20px;"></h3>
           <p id="modalDesc" style="margin:4px 0 0;font-size:13px;color:var(--muted);"></p>
+          <a id="modalCredit" hidden target="_blank" rel="noopener" style="font-size:13px"></a>
         </div>
         <button class="btn btn-sm" id="modalClose" autofocus>关闭 ✕</button>
       </div>
@@ -724,6 +731,8 @@
 
   <script>
     const WIDGETS = [
+      { key: "focus-plan", zh: "专注计划", cat: "atomic", badge: "社区新增", desc: "给每项任务安排 1–12 轮专注，按番茄钟轮次记录进度，重启后继续计时。", pr: 1, author: "frankandleaf" },
+      { key: "text-contrast", zh: "配色对比度", cat: "atomic", badge: "社区新增", desc: "输入文字色和背景色，预览配色并检查正文与大字的 WCAG 2.2 AA、AAA 无障碍等级。", pr: 2, author: "nanc4984" },
       { key: "kylin-pet", zh: "桌宠伴侣「麟宝」", cat: "composite", badge: "组合 · 总线订阅", desc: "原创 Canvas 萌宠，Lv.3 领结 / Lv.5 金冠换装，响应 5 大插件实时联动" },
       { key: "exam-assistant", zh: "考期小助手", cat: "composite", badge: "组合插件", desc: "考试倒计时 + 按截止日智能推荐「今天先做」+ 专注番茄钟" },
       { key: "sys-monitor", zh: "系统状态", cat: "system", badge: "C++ · 总线广播", desc: "CPU/内存双环仪表盘、双通道趋势波形、磁盘条，高负载广播麟宝" },
@@ -750,9 +759,9 @@ sudo apt install build-essential cmake qtbase5-dev qtdeclarative5-dev
 ./sysinfo-backend/build-backend-deb.sh
 sudo apt install "./dist/peony-widget-sysinfo-backend_1.1.0_$(dpkg --print-architecture).deb"`,
       demo: `cd openkylin-desktop-widgets/atomic-widgets
-python3 showcase.py                # 启动 14 款实时可交互 Peony 桌面模拟器
+python3 showcase.py                # 启动原有 14 款插件的 Peony 桌面模拟器
 python3 studio.py                  # 启动本地可视化 Widget Studio 一句话共建工坊
-python3 benchmark.py               # 复现 14 款插件轻量化性能基准报告`
+python3 benchmark.py               # 按当前插件目录重新测量性能`
     };
 
     /* Toast Helper */
@@ -999,6 +1008,15 @@ python3 benchmark.py               # 复现 14 款插件轻量化性能基准报
       if (!w) return;
       document.getElementById("modalTitle").textContent = `${w.zh} (${w.key})`;
       document.getElementById("modalDesc").textContent = w.desc;
+      const credit = document.getElementById("modalCredit");
+      credit.hidden = !w.pr;
+      if (w.pr) {
+        credit.href = "https://gitee.com/openkylin/openkylin-desktop-widgets/pulls/" + w.pr;
+        credit.textContent = w.author + " 贡献 · 查看合并记录 !" + w.pr + " ↗";
+      } else {
+        credit.removeAttribute("href");
+        credit.textContent = "";
+      }
       document.getElementById("modalPreviews").innerHTML = [
         ["small", "小 · 136 × 136"],
         ["medium", "中 · 296 × 136"],
@@ -1010,10 +1028,14 @@ python3 benchmark.py               # 复现 14 款插件轻量化性能基准报
         </figure>
       `).join("");
       document.getElementById("modalCmd").textContent =
-        `# 单独安装此插件 (v1.1.0)\nsudo apt install ./peony-widget-${w.key}_1.1.0_all.deb`;
+        `# 克隆仓库后，在 atomic-widgets 目录运行\npython3 build-deb.py ${w.key}\n./install.sh ${w.key}`;
       modalTrigger = trigger;
       modal.showModal();
     }
+
+    document.querySelectorAll(".hero-preview").forEach(button => {
+      button.addEventListener("click", () => openModal(button.dataset.preview, button));
+    });
 
     document.getElementById("widgetGrid").addEventListener("click", e => {
       const btn = e.target.closest("button[data-key]");
