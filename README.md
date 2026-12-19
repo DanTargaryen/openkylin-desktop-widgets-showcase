@@ -1,0 +1,16 @@
+# openKylin 桌面小插件在线图鉴
+
+[打开图鉴](https://dantargaryen.github.io/openkylin-desktop-widgets-showcase/docs/index.html#gallery) · [官方源码与安装说明](https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/atomic-widgets/README.md) · [贡献指南](https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/CONTRIBUTING.md)
+
+本站展示 16 款插件。点击卡片即可比较三档尺寸、切换预览主题并查看单独安装命令。专注计划和配色对比度的弹窗还可跳转至贡献者的合并记录。旧版桌面全景和性能图表覆盖原有 14 款插件。
+
+## 如何同步预览图
+
+1. 先在官方源码仓库中按贡献指南渲染并检查预览。每款插件有浅色、深色两组图片，每组包含小号 136 × 136、中号 296 × 136 和大号 296 × 296 三张 PNG。圆角外应透明，直接截取黑底窗口会让黑角出现在网页上。
+2. 将已合入的图片原样复制到此仓库的同名路径 `atomic-widgets/assets/previews/<插件名>/`。例如专注计划的大图是 `focus-plan/large-light.png` 和 `focus-plan/large-dark.png`。无需上传安装包、虚拟环境或构建缓存。
+3. 新增插件时，同步更新 `docs/index.html` 中的 `WIDGETS`、搜索与分类计数、预览入口和安装说明。性能数据应注明实际测量的版本和范围。
+4. GitHub Pages 从 `main` 根目录发布。部署完成后，从[站点首页](https://dantargaryen.github.io/openkylin-desktop-widgets-showcase/)进入，检查搜索、筛选、三档切换、弹窗和安装命令。请在桌面与窄屏下分别查看深浅主题，用新浏览器会话排除缓存影响。
+
+## 本地查看
+
+在此仓库根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 <http://127.0.0.1:8000/>。站点使用静态 HTML、CSS 和 JavaScript，不需要前端打包工具。

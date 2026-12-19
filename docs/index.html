@@ -973,6 +973,12 @@ python3 benchmark.py               # 按当前插件目录重新测量性能`
     const modal = document.getElementById("modalBg");
     let modalTrigger = null;
 
+    function previewSrc(key, size, theme) {
+      const path = `../atomic-widgets/assets/previews/${key}/${size}-${theme}.png`;
+      // Refresh browsers that cached the old opaque corners.
+      return key === "focus-plan" && size === "large" ? path + "?v=alpha1" : path;
+    }
+
     function renderGrid() {
       const grid = document.getElementById("widgetGrid");
       const q = searchQuery.trim().toLowerCase();
@@ -983,7 +989,7 @@ python3 benchmark.py               # 按当前插件目录重新测量性能`
       document.getElementById("galleryEmpty").textContent = list.length ? "" : "没有匹配的插件。可更换关键词或清除筛选。";
       grid.innerHTML = list.map(w => {
         const sz = sizeState[w.key];
-        const src = `../atomic-widgets/assets/previews/${w.key}/${sz}-${cardTheme}.png`;
+        const src = previewSrc(w.key, sz, cardTheme);
         return `
           <article class="w-card">
             <div class="w-head">
@@ -1023,7 +1029,7 @@ python3 benchmark.py               # 按当前插件目录重新测量性能`
         ["large", "大 · 296 × 296"]
       ].map(([sz, lbl]) => `
         <figure>
-          <img src="../atomic-widgets/assets/previews/${w.key}/${sz}-${cardTheme}.png" alt="${w.zh} ${sz}" />
+          <img src="${previewSrc(w.key, sz, cardTheme)}" alt="${w.zh} ${sz}" />
           <figcaption>${lbl}</figcaption>
         </figure>
       `).join("");
