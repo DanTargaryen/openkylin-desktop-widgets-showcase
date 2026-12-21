@@ -2,7 +2,9 @@
 
 [打开图鉴](https://dantargaryen.github.io/openkylin-desktop-widgets-showcase/docs/index.html#gallery) · [官方源码与安装说明](https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/atomic-widgets/README.md) · [贡献指南](https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/CONTRIBUTING.md)
 
-本站展示 17 款插件，共 102 张三档深浅色预览。点击卡片即可比较三档尺寸、切换预览主题并查看单独安装命令。输入法助手、专注计划和配色对比度的弹窗还可跳转至贡献者的合并记录。旧版桌面全景和性能图表覆盖原有 14 款插件。
+本站展示 18 款插件，共 108 张三档深浅色预览。点击卡片即可比较三档尺寸、切换预览主题并查看单独安装命令。速算草稿本、输入法助手、专注计划和配色对比度的弹窗还可跳转至贡献者的合并记录。旧版桌面全景和性能图表覆盖原有 14 款插件。
+
+速算草稿本的大卡可以复制带公式和数值的 TSV 表格。将内容粘贴到表格软件后即可另存为 XLSX。独立安装包依赖 `qml-module-qtquick-layouts`。
 
 输入法助手需要 Fcitx 5 和包含输入法控制功能的新版原生后端。网页仅提供预览和安装命令。窗口记忆等选项还需配套的 OK 拼音引擎，详见[实际使用条件](https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/atomic-widgets/README.md#输入法助手)。
 
