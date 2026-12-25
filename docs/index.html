@@ -120,6 +120,7 @@
     }
     @media (max-width: 560px) {
       .nav-inner { padding: 8px 14px; }
+      .nav-links { justify-content: space-between; gap: 8px; font-size: 12px; }
       .logo { gap: 6px; font-size: 13px; }
       .logo-dot { flex: 0 0 28px; }
       .nav-actions > a, .ver-pill { display: none; }
@@ -414,6 +415,11 @@
     .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .modal-header > div { min-width: 0; overflow-wrap: anywhere; }
     #modalClose { flex-shrink: 0; white-space: nowrap; }
+    @media (max-width: 560px) {
+      .modal-header { position: relative; }
+      .modal-header h3 { padding-right: 74px; }
+      #modalClose { position: absolute; right: 0; top: 0; }
+    }
     .modal-previews {
       display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: center;
       padding: clamp(8px, 3vw, 20px); border-radius: 16px; background: var(--surface-2); margin: 16px 0;
@@ -1033,7 +1039,7 @@ python3 benchmark.py               # 按当前插件目录重新测量性能`
       if (!w) return;
       document.getElementById("modalTitle").textContent = `${w.zh} (${w.key})`;
       document.getElementById("modalDesc").textContent = w.key === "git-desk"
-        ? "最多切换 4 个本地仓库。每分钟刷新分支和工作区状态，不自动拉取远端数据。大卡从最近 256 次提交中统计近 14 天的提交趋势。"
+        ? "可在最多 4 个本地仓库之间切换。每分钟刷新分支和工作区状态，不自动拉取远端数据。大卡从最近 256 次提交中统计近 14 天的提交趋势。"
         : w.key === "input-language"
         ? "直接切换需要 Fcitx 5、英语键盘与 OK 拼音双引擎、全局共享且聚焦不重置。单引擎的窗口记忆需要配套 OK 拼音补丁。"
         : w.key === "calc-pad"
