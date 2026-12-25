@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="data:," />
   <title>openKylin 桌面小插件生态共建套件 v1.1.0</title>
-  <meta name="description" content="19 款独立 Peony 桌面小插件，新增 Git 工作台，可切换本地仓库、查看分支状态与近 14 天提交趋势。支持三档尺寸、深浅主题、Widget Bus 跨插件生态联动、Widget Studio 可视化共建工坊与 Qt5 C++ 原生双架构硬件采集。" />
+  <meta name="description" content="21 款独立 Peony 桌面小插件，新增密码生成和智能管家，可离线生成口令、查看系统资源及模拟软件安装。支持三档尺寸、深浅主题、Widget Bus 跨插件生态联动、Widget Studio 可视化共建工坊与 Qt5 C++ 原生双架构硬件采集。" />
   <style>
     :root {
       --bg: #f4f7fc;
@@ -170,7 +170,7 @@
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .hero-sub {
-      margin: 16px auto 28px; max-width: 740px;
+      margin: 16px auto 28px; max-width: 900px; text-wrap: balance;
       font-size: clamp(14px, 1.5vw, 17px); color: var(--muted);
     }
     .hero-preview {
@@ -474,7 +474,7 @@
       <div class="nav-links">
         <a href="#panorama">全景对比</a>
         <a href="#widget-bus">生态联动</a>
-        <a href="#gallery">19 款插件</a>
+        <a href="#gallery">21 款插件</a>
         <a href="#studio">共建工坊</a>
         <a href="#benchmark">性能基准</a>
         <a href="#install">下载安装</a>
@@ -494,7 +494,7 @@
       </div>
       <h1>让 openKylin 桌面，<br><span class="grad-text">长出会对话的小插件生态</span></h1>
       <p class="hero-sub">
-        19 款独立桌面插件，社区新增<button class="hero-preview" type="button" data-preview="git-desk" aria-haspopup="dialog">Git 工作台</button>、<button class="hero-preview" type="button" data-preview="calc-pad" aria-haspopup="dialog">速算草稿本</button>、<button class="hero-preview" type="button" data-preview="input-language" aria-haspopup="dialog">输入法助手</button>、<button class="hero-preview" type="button" data-preview="focus-plan" aria-haspopup="dialog">专注计划</button>和<button class="hero-preview" type="button" data-preview="text-contrast" aria-haspopup="dialog">配色对比度</button>。<br>
+        21 款桌面插件，社区新增<button class="hero-preview" type="button" data-preview="password-gen" aria-haspopup="dialog">密码生成</button>、<button class="hero-preview" type="button" data-preview="desktop-agent" aria-haspopup="dialog">智能管家</button>、<button class="hero-preview" type="button" data-preview="git-desk" aria-haspopup="dialog">Git 工作台</button>、<button class="hero-preview" type="button" data-preview="calc-pad" aria-haspopup="dialog">速算草稿本</button>、<button class="hero-preview" type="button" data-preview="input-language" aria-haspopup="dialog">输入法助手</button>、<button class="hero-preview" type="button" data-preview="focus-plan" aria-haspopup="dialog">专注计划</button>和<button class="hero-preview" type="button" data-preview="text-contrast" aria-haspopup="dialog">配色对比度</button>。<br>
         用 <strong>Widget Bus</strong> 联动桌面插件，或用 <strong>Widget Studio</strong> 制作自己的小工具。
       </p>
       <div class="hero-cta">
@@ -528,9 +528,9 @@
       </div>
 
       <div class="kpi-grid reveal">
-        <div class="kpi"><strong>19 款</strong><span>独立安装 · 18 款可离线使用</span></div>
-        <div class="kpi"><strong>114 个视图</strong><span>每款 3 档尺寸 × 2 种主题</span></div>
-        <div class="kpi"><strong>66 / 66</strong><span>插件逻辑单元测试全部通过</span></div>
+        <div class="kpi"><strong>21 款</strong><span>19 款纯离线 · 2 款支持联网</span></div>
+        <div class="kpi"><strong>126 个视图</strong><span>每款 3 档尺寸 × 2 种主题</span></div>
+        <div class="kpi"><strong>79 / 79</strong><span>插件逻辑单元测试全部通过</span></div>
         <div class="kpi"><strong>24 / 24</strong><span>SP1 双进程事件总线精准送达 · ASan 零泄漏</span></div>
       </div>
     </section>
@@ -605,17 +605,17 @@
     <!-- Interactive widget gallery -->
     <section class="block reveal" id="gallery">
       <div class="sec-head">
-        <div class="sec-kicker">19 Widgets · Three Sizes · Two Themes</div>
-        <h2>19 款独立插件三档交互图鉴</h2>
-        <p>点击卡片可并排比较三档尺寸并查看单独安装命令。全部 114 张预览均由 Qt 5.15 QML 引擎渲染。</p>
+        <div class="sec-kicker">21 Widgets · Three Sizes · Two Themes</div>
+        <h2>21 款独立插件三档交互图鉴</h2>
+        <p>点击卡片可并排比较三档尺寸并查看单独安装命令。全部 126 张预览均由 Qt 5.15 QML 引擎渲染。</p>
       </div>
 
       <div class="gallery-bar">
         <div class="filters" id="filterBar">
-          <button class="btn btn-sm active" data-cat="all">全部 19 款</button>
-          <button class="btn btn-sm" data-cat="atomic">本地原子 (14)</button>
+          <button class="btn btn-sm active" data-cat="all">全部 21 款</button>
+          <button class="btn btn-sm" data-cat="atomic">本地原子 (15)</button>
           <button class="btn btn-sm" data-cat="system">系统监控 (2)</button>
-          <button class="btn btn-sm" data-cat="network">联网插件 (1)</button>
+          <button class="btn btn-sm" data-cat="network">联网插件 (2)</button>
           <button class="btn btn-sm" data-cat="composite">组合场景 (2)</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -632,7 +632,7 @@
       <div class="sec-head">
         <div class="sec-kicker">王牌差异化 02 · Community Co-Creation</div>
         <h2>Widget Studio 可视化共建工坊 &amp; 8 项合规门禁</h2>
-        <p>除了直接安装这 19 款插件，你也可以在 Widget Studio 中用一句话生成自己的三档插件，再预览、检查和打包。</p>
+        <p>除了直接安装这 21 款插件，你也可以在 Widget Studio 中用一句话生成自己的三档插件，再预览、检查和打包。</p>
       </div>
 
       <div class="split-2">
@@ -673,7 +673,7 @@
       <div class="sec-head">
         <div class="sec-kicker">王牌差异化 03 · Empirical Lightweight Benchmark</div>
         <h2>性能基准与双架构验证（原有 14 款）</h2>
-        <p>原有 14 款插件的安装包合计 1.65 MiB，在共享 <code>QQmlEngine</code> 中加载大尺寸卡片的平均首帧耗时为 63.8 ms。下图数据未包含后来加入的专注计划、配色对比度、输入法助手、速算草稿本和 Git 工作台。</p>
+        <p>原有 14 款插件的安装包合计 1.65 MiB，在共享 <code>QQmlEngine</code> 中加载大尺寸卡片的平均首帧耗时为 63.8 ms。下图不含后来加入的专注计划、配色对比度、输入法助手、速算草稿本、Git 工作台、密码生成和智能管家。</p>
       </div>
       <div class="glass-card">
         <img src="../atomic-widgets/benchmark-report.png" alt="openKylin 桌面小插件 v1.1.0 轻量化性能基准图表" style="width:100%;border-radius:14px;border:1px solid var(--stroke);display:block;" />
@@ -689,16 +689,18 @@
       <div class="sec-head">
         <div class="sec-kicker">Ready For openKylin 3.0 SP1</div>
         <h2>一键安装与源码体验（v1.1.0）</h2>
-        <p>从 Gitee 克隆源码，安装全部 19 款插件，或单独安装 Git 工作台、输入法助手。两款插件共用新版原生后端，输入法助手还需要 Fcitx 5。</p>
+        <p>可一次安装 21 款插件，也可按需单装。密码生成、Git 工作台与输入法助手共用系统后端，智能管家使用独立后端。安装后请重新登录，在 Peony 桌面右键选择「添加插件」。</p>
       </div>
 
       <div class="glass-card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <div style="display:flex;gap:8px;flex-wrap:wrap;" id="installTabs">
             <button class="btn btn-sm active" data-tab="source">源码构建与安装</button>
+            <button class="btn btn-sm" data-tab="password-gen">密码生成</button>
+            <button class="btn btn-sm" data-tab="desktop-agent">智能管家</button>
             <button class="btn btn-sm" data-tab="git-desk">Git 工作台</button>
             <button class="btn btn-sm" data-tab="input">输入法助手</button>
-            <button class="btn btn-sm" data-tab="backend">构建原生后端</button>
+            <button class="btn btn-sm" data-tab="backend">构建双后端</button>
             <button class="btn btn-sm" data-tab="demo">启动模拟器 &amp; 工坊</button>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -706,8 +708,10 @@
             <button class="btn btn-sm btn-primary" id="copyInstallBtn">复制命令</button>
           </div>
         </div>
-        <p id="gitHint" hidden>安装后注销并重新登录，在 Peony 桌面添加「Git 工作台」。打开大卡的「仓库设置」，填写可信工作树根目录的绝对路径。<a href="https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/atomic-widgets/README.md#git-工作台" target="_blank" rel="noopener">使用说明</a></p>
-        <p id="inputHint" hidden>双输入法组需仅包含英语键盘与 OK 拼音，并开启全局共享、关闭聚焦重置。单独使用 OK 拼音时，窗口记忆需要配套引擎补丁。<a href="https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/atomic-widgets/README.md#输入法助手" target="_blank" rel="noopener">查看适用条件</a></p>
+        <p data-hint="password-gen" hidden>请安装包含系统随机源的共享后端。安装脚本会自动处理依赖。图鉴中的口令仅供演示，请勿使用。</p>
+        <p data-hint="desktop-agent" hidden>本地诊断和 APT 模拟无需密钥。可选的 DeepSeek 分析需要单独配置，确认发送后可能产生费用。<a href="https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/atomic-widgets/README.md#智能管家" target="_blank" rel="noopener">查看数据范围与配置说明</a></p>
+        <p id="gitHint" data-hint="git-desk" hidden>安装后注销并重新登录，在 Peony 桌面添加「Git 工作台」。打开大卡的「仓库设置」，填写可信工作树根目录的绝对路径。<a href="https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/atomic-widgets/README.md#git-工作台" target="_blank" rel="noopener">使用说明</a></p>
+        <p id="inputHint" data-hint="input" hidden>双输入法组需仅包含英语键盘与 OK 拼音，并开启全局共享、关闭聚焦重置。单独使用 OK 拼音时，窗口记忆需要配套引擎补丁。<a href="https://gitee.com/openkylin/openkylin-desktop-widgets/blob/main/atomic-widgets/README.md#输入法助手" target="_blank" rel="noopener">查看适用条件</a></p>
         <div class="code-box"><pre id="installCode"></pre></div>
       </div>
     </section>
@@ -741,6 +745,20 @@
 
   <script>
     const WIDGETS = [
+      {
+        key: "password-gen", zh: "密码生成", cat: "atomic", badge: "社区新增 · 离线",
+        desc: "离线生成 8–32 位密码，自选字符类型，排除易混字符。图中口令仅供演示。",
+        detail: "在本机生成 8–32 位密码，可隐藏显示、复制口令或带时间的记录。卡片显示理论熵上限。预览中的示例口令已公开，请勿使用。",
+        pr: 12, author: "liu-zhongyi1115",
+        keywords: "密码生成器 随机密码 口令 字符组 强度 理论熵 隐藏 复制 安全随机源 password generator passwordgen csprng"
+      },
+      {
+        key: "desktop-agent", zh: "智能管家", cat: "network", badge: "社区新增 · 可选联网",
+        desc: "查看 CPU、内存和磁盘用量，安装软件前用 APT 模拟检查依赖。",
+        detail: "系统诊断和 APT 模拟在本地运行，不会安装软件。只有在插件中确认发送后，才会请求 DeepSeek 分析。网页仅展示示例数据。",
+        pr: 14, author: "李启扬（qiyangli）",
+        keywords: "系统诊断 资源占用 软件包 软件安装前检查 依赖检查 本地诊断 可选联网 深度求索 deepseek flash ai apt desktop agent desktopagent"
+      },
       { key: "git-desk", zh: "Git 工作台", cat: "atomic", badge: "社区新增", desc: "切换本地仓库，查看分支、文件改动和近 14 天提交趋势。", pr: 13, author: "李启扬（qiyangli）", keywords: "git desk gitdesk git工作台 版本控制 暂存 修改 未跟踪 冲突 工作树 工作区 同步 提交记录 分支 本地仓库 多仓库 近两周 commit branch status worktree" },
       { key: "calc-pad", zh: "速算草稿本", cat: "atomic", badge: "社区新增", desc: "在多行草稿中计算、画函数图、换算单位与进制，复制表格到 Excel 或 WPS。", pr: 3, author: "fanmm01", keywords: "计算器 科学计算 函数绘图 曲线 速算 草稿纸 表格 tsv libreoffice calculator calc pad" },
       { key: "input-language", zh: "输入法助手", cat: "atomic", badge: "社区新增", desc: "在英语键盘与 OK 拼音之间切换。配套引擎还支持窗口记忆、终端默认英文和输入提示。", pr: 6, author: "nanc4984", keywords: "fcitx5 fcitx 5 中英文 切窗 拼音 中文 英文 键盘" },
@@ -762,27 +780,37 @@
       { key: "converter", zh: "单位换算", cat: "atomic", badge: "本地原子", desc: "长度、重量、温度、存储、时间 5 大类换算，支持一键复制结果" }
     ];
 
-    const sourceSetup = `sudo apt install git python3 build-essential cmake qtbase5-dev qtdeclarative5-dev
+    const sourceSetup = `sudo apt install git python3 build-essential cmake qtbase5-dev qtdeclarative5-dev pkg-config
 git clone https://gitee.com/openkylin/openkylin-desktop-widgets.git
 cd openkylin-desktop-widgets/atomic-widgets`;
     const INSTALL_SNIPPETS = {
       source: `${sourceSetup}
 python3 build-deb.py
 ./install.sh`,
+      "password-gen": `${sourceSetup}
+# 安装脚本会按需构建共享后端 1.1.0+passwordgen1
+python3 build-deb.py --no-suite password-gen
+./install.sh password-gen`,
+      "desktop-agent": `${sourceSetup}
+# 安装脚本会按需构建智能管家独立后端 peony-widget-agent-backend
+python3 build-deb.py --no-suite desktop-agent
+./install.sh desktop-agent`,
       "git-desk": `${sourceSetup}
-# 安装脚本会按本机架构构建缺失的共享后端（1.1.0+gitdesk1）
+# 安装脚本会按本机架构构建缺失的共享后端（1.1.0+passwordgen1）
 python3 build-deb.py --no-suite git-desk
 ./install.sh git-desk`,
       input: `# 在已克隆仓库的 atomic-widgets 目录运行
 sudo apt install git python3 build-essential cmake qtbase5-dev qtdeclarative5-dev fcitx5
 ./sysinfo-backend/build-backend-deb.sh
 python3 build-deb.py input-language
-sudo apt install --reinstall "./dist/peony-widget-sysinfo-backend_1.1.0+gitdesk1_$(dpkg --print-architecture).deb" ./dist/peony-widget-input-language_1.1.0_all.deb
+sudo apt install --reinstall "./dist/peony-widget-sysinfo-backend_1.1.0+passwordgen1_$(dpkg --print-architecture).deb" ./dist/peony-widget-input-language_1.1.0_all.deb
 # 安装后重启 Peony 桌面或注销再登录`,
-      backend: `cd openkylin-desktop-widgets/atomic-widgets
-sudo apt install git python3 build-essential cmake qtbase5-dev qtdeclarative5-dev
+      backend: `# 在已克隆仓库的 atomic-widgets 目录运行
+sudo apt install git python3 build-essential cmake qtbase5-dev qtdeclarative5-dev pkg-config
 ./sysinfo-backend/build-backend-deb.sh
-sudo apt install "./dist/peony-widget-sysinfo-backend_1.1.0+gitdesk1_$(dpkg --print-architecture).deb"`,
+bash agent-backend/build.sh
+arch=$(dpkg --print-architecture)
+sudo apt install "./dist/peony-widget-sysinfo-backend_1.1.0+passwordgen1_$arch.deb" "./dist/peony-widget-agent-backend_1.1.0_$arch.deb"`,
       demo: `cd openkylin-desktop-widgets/atomic-widgets
 python3 showcase.py                # 启动原有 14 款插件的 Peony 桌面模拟器
 python3 studio.py                  # 启动本地可视化 Widget Studio 一句话共建工坊
@@ -1044,7 +1072,7 @@ python3 benchmark.py               # 按当前插件目录重新测量性能`
         ? "直接切换需要 Fcitx 5、英语键盘与 OK 拼音双引擎、全局共享且聚焦不重置。单引擎的窗口记忆需要配套 OK 拼音补丁。"
         : w.key === "calc-pad"
           ? "大卡支持多行计算、函数绘图和换算。「表格」将公式和数值复制为 TSV 文本，可粘贴到 Excel、WPS 或 LibreOffice 后另存为 XLSX。"
-          : w.desc;
+          : w.detail || w.desc;
       const credit = document.getElementById("modalCredit");
       credit.hidden = !w.pr;
       if (w.pr) {
@@ -1064,8 +1092,8 @@ python3 benchmark.py               # 按当前插件目录重新测量性能`
           <figcaption>${lbl}</figcaption>
         </figure>
       `).join("");
-      document.getElementById("modalCmd").textContent = w.key === "input-language" ? INSTALL_SNIPPETS.input :
-        w.key === "git-desk" ? INSTALL_SNIPPETS["git-desk"] :
+      const snippetKey = w.key === "input-language" ? "input" : w.key;
+      document.getElementById("modalCmd").textContent = INSTALL_SNIPPETS[snippetKey] ||
         `# 克隆仓库后，在 atomic-widgets 目录运行\npython3 build-deb.py ${w.key}\n./install.sh ${w.key}`;
       modalTrigger = trigger;
       modal.showModal();
@@ -1114,8 +1142,9 @@ python3 benchmark.py               # 按当前插件目录重新测量性能`
     let activeInstall = "source";
     let copyTimer = null;
     function renderInstall() {
-      document.getElementById("gitHint").hidden = activeInstall !== "git-desk";
-      document.getElementById("inputHint").hidden = activeInstall !== "input";
+      document.querySelectorAll("#install [data-hint]").forEach(hint => {
+        hint.hidden = hint.dataset.hint !== activeInstall;
+      });
       document.getElementById("installCode").textContent = INSTALL_SNIPPETS[activeInstall];
     }
     document.getElementById("installTabs").addEventListener("click", e => {
